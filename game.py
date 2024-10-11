@@ -209,6 +209,10 @@ def print_menu(exits, room_items, inv_items):
     
     print("What do you want to do?")
 
+def print_weight():
+    print(f'Current weight: {calculate_weight(inventory)}/{max_weight}.')
+    print()
+
 
 def is_valid_exit(exits, chosen_exit):
     """This function checks, given a dictionary "exits" (see map.py) and
@@ -358,7 +362,6 @@ def check_victory():
     else:
         print()
         print(f'Items in reception: {len(rooms["Reception"]["items"])}/{total_items}')
-        print()
         return False
 
 def print_victory():
@@ -375,6 +378,7 @@ def main():
         # Display game status (room description, inventory etc.)
         print_room(current_room)
         print_inventory_items(inventory)
+        print_weight()
 
         # Show the menu with possible actions and ask the player
         command = menu(current_room["exits"], current_room["items"], inventory)
