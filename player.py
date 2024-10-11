@@ -5,3 +5,6 @@ inventory = [item_id, item_laptop, item_money]
 
 # Start game at the reception
 current_room = rooms["Reception"]
+
+#maximum carry weight
+max_weight = 2.5
