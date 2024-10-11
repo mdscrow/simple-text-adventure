@@ -353,11 +353,26 @@ def move(exits, direction):
     return rooms[exits[direction]]
 
 
+def check_victory():
+    if len(rooms["Reception"]["items"]) >= total_items:
+        return True
+    else:
+        print()
+        print(f'Items in reception: {len(rooms["Reception"]["items"])}/{total_items}')
+        print()
+        return False
+
+def print_victory():
+    print("\n\n")
+    print("Congratulations! You win!!".upper())
+    print()
+    print("Thanks for playing :)")
+    
 # This is the entry point of our program
 def main():
 
     # Main game loop
-    while True:
+    while not check_victory():
         # Display game status (room description, inventory etc.)
         print_room(current_room)
         print_inventory_items(inventory)
@@ -367,7 +382,7 @@ def main():
 
         # Execute the player's command
         execute_command(command)
-
+    print_victory()
 
 
 # Are we being run as a script? If so, run main().

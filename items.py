@@ -75,3 +75,6 @@ item_cat = {
     
     "mass": 2.5
     }
+    
+#number of unique items
+total_items = 6
