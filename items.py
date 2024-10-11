@@ -77,4 +77,4 @@ item_cat = {
     }
     
 #number of unique items
-total_items = 6
+total_items = 7
