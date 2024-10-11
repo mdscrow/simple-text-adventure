@@ -64,17 +64,6 @@ item_handbook = {
     "mass": 1.5
  
 }
-
-#my own awesome new item
-item_cat = {
-    "id": "cat",
-    
-    "name": "a cat named Ozzy",
-    
-    "description": "meow :3",
-    
-    "mass": 2.5
-    }
     
 #number of unique items
-total_items = 7
+total_items = 6

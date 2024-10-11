@@ -26,7 +26,7 @@ ignore you. To the north is the reception.""",
 
     "exits":  {"north": "Reception"},
 
-    "items": [item_cat]
+    "items": []
 }
 
 room_tutor = {

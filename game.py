@@ -72,8 +72,7 @@ def print_inventory_items(items):
     if len(items) > 0:
         print(f'You have {list_of_items(items)}.')
         print()
-        print(f'Weight: {calculate_weight(inventory)}/{max_weight}')
-        print()
+
 
 
 def print_room(room):
