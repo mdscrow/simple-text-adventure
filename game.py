@@ -72,6 +72,8 @@ def print_inventory_items(items):
     if len(items) > 0:
         print(f'You have {list_of_items(items)}.')
         print()
+        print(f'Weight: {calculate_weight(inventory)}/{max_weight}')
+        print()
 
 
 def print_room(room):
@@ -227,6 +229,11 @@ def is_valid_exit(exits, chosen_exit):
     """
     return chosen_exit in exits
 
+def calculate_weight(items):
+    total_mass = 0
+    for item in items:
+        total_mass += item["mass"]
+    return total_mass
 
 def execute_go(direction):
     """This function, given the direction (e.g. "south") updates the current room
@@ -253,7 +260,10 @@ def execute_take(item_id):
     for item in current_room["items"]:
         valid_ids.append(item["id"])
     if item_id in valid_ids:
-        inventory.append(current_room["items"].pop(valid_ids.index(item_id)))
+        if calculate_weight(inventory) + item["mass"] <= max_weight:
+            inventory.append(current_room["items"].pop(valid_ids.index(item_id)))
+        else:
+            print("That's too heavy.")
     else:
         print("You cannot take that.")
     
